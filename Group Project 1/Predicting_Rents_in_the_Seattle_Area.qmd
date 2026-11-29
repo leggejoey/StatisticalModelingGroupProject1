@@ -55,6 +55,68 @@ plot(Model)
 hist(resid(Model), n = 60)
 ```
 
+### Model 1 Transformations
+
+```{r}
+#  rent           (response)(quantitative) 
+#  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+#  sqfeet                   (quantitative) 
+#  beds                     (quantitative)
+#  baths                    (quantitative)
+#  cats_allowed             (binary)
+#  dogs_allowed             (binary)
+#  electric_vehicle_charge  (binary)
+#  furnished                (binary)
+#  wd_in_unit               (binary)
+#  garage                   (binary)
+#  in_seattle               (binary)
+#  in_bellevue              (binary)
+#  seattle_dist             (quantitative)
+#  King                     (binary)
+#  Snohomish                (binary)
+#  Kitsap                   (binary)
+#  apartment                (binary)
+
+# doing transformations on quantitative predictor variables
+# sqfeet, beds, baths, and seattle_dist
+
+# we probably don't want to use logsqfeet (at least not by itself) because it makes the R^2 value smaller not larger
+
+rents$logsqfeet <- log(rents$sqfeet)
+
+  Model <- lm(formula = rent ~ logsqfeet + beds + baths + cats_allowed + dogs_allowed + electric_vehicle_charge +                  furnished + wd_in_unit + garage + in_seattle + in_bellevue + seattle_dist + King +                                   Snohomish + Kitsap + apartment, data = rents)
+
+  summary(Model)
+  
+#These both cause errors because some value becomes NaN type and it can't handle that
+#rents$logbeds <- log(rents$beds)
+
+#  Model <- lm(formula = rent ~ sqfeet + logbeds + baths + cats_allowed + dogs_allowed + electric_vehicle_charge +                  furnished + wd_in_unit + garage + in_seattle + in_bellevue + seattle_dist + King +                                   Snohomish + Kitsap + apartment, data = rents)
+
+  #summary(Model)
+
+#rents$logbaths <- log(rents$baths)
+
+#  Model <- lm(formula = rent ~ sqfeet + beds + logbaths + cats_allowed + dogs_allowed + electric_vehicle_charge +                  furnished + wd_in_unit + garage + in_seattle + in_bellevue + seattle_dist + King +                                   Snohomish + Kitsap + apartment, data = rents)
+
+#  summary(Model)
+
+# the logseattle_dist actually improves the model so we should try to use that.
+  
+rents$logseattle_dist <- log(rents$seattle_dist)
+
+  Model <- lm(formula = rent ~ sqfeet + beds + baths + cats_allowed + dogs_allowed + electric_vehicle_charge +                  furnished + wd_in_unit + garage + in_seattle + in_bellevue + logseattle_dist + King +                                Snohomish + Kitsap + apartment, data = rents)
+
+  summary(Model)
+
+#testing the model with both log variables. we also probably don't care about this model since it doesn't really change anything
+
+  Model <- lm(formula = rent ~ logsqfeet + beds + baths + cats_allowed + dogs_allowed + electric_vehicle_charge +                  furnished + wd_in_unit + garage + in_seattle + in_bellevue + logseattle_dist + King + 
+              Snohomish + Kitsap + apartment, data = rents)
+
+  summary(Model)
+```
+
 ### Model 2
 
 ```{r}
@@ -72,7 +134,42 @@ hist(resid(Model2), n = 60)
 summary(Model2)
 ```
 
+### Model 2 Transformations
 
+```{r}
+#  rent           (response)(quantitative) 
+#  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+#  sqfeet                   (quantitative) 
+#  baths                    (quantitative)
+#  electric_vehicle_charge  (binary)
+#  furnished                (binary)
+#  wd_in_unit               (binary)
+#  in_seattle               (binary)
+#  in_bellevue              (binary)
+#  seattle_dist             (quantitative)
+#  Pierce                   (binary)
+
+# doing transformations on quantitative predictor variables
+# sqfeet, and seattle_dist
+# we should probably exclude baths since it causes issues when transforming
+
+Model2 <- lm(rent ~ logsqfeet + baths + electric_vehicle_charge + 
+    furnished + wd_in_unit + in_seattle + in_bellevue + seattle_dist + Pierce, data = rents)
+
+summary(Model2)
+
+Model2 <- lm(rent ~ sqfeet + baths + electric_vehicle_charge + 
+    furnished + wd_in_unit + in_seattle + in_bellevue + logseattle_dist + Pierce, data = rents)
+
+summary(Model2)
+
+Model2 <- lm(rent ~ logsqfeet + baths + electric_vehicle_charge + 
+    furnished + wd_in_unit + in_seattle + in_bellevue + logseattle_dist + Pierce, data = rents)
+
+summary(Model2)
+
+# same as before just stick with logseattle_dist
+```
 
 
 
