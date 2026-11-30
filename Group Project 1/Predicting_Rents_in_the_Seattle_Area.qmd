@@ -53,6 +53,70 @@ summary(Model)
 
 plot(Model)
 hist(resid(Model), n = 60)
+
+# Looking at the Model and the plots of it, we do see issues of linearity, it is non linear in the Residuals vs Fitted graph, there is fanning in the graph, we see high influence points
+```
+
+### Model 1 Transformations
+
+```{r}
+#  rent           (response)(quantitative) 
+#  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+#  sqfeet                   (quantitative) 
+#  beds                     (quantitative)
+#  baths                    (quantitative)
+#  cats_allowed             (binary)
+#  dogs_allowed             (binary)
+#  electric_vehicle_charge  (binary)
+#  furnished                (binary)
+#  wd_in_unit               (binary)
+#  garage                   (binary)
+#  in_seattle               (binary)
+#  in_bellevue              (binary)
+#  seattle_dist             (quantitative)
+#  King                     (binary)
+#  Snohomish                (binary)
+#  Kitsap                   (binary)
+#  apartment                (binary)
+
+# doing transformations on quantitative predictor variables
+# sqfeet, beds, baths, and seattle_dist
+
+# we probably don't want to use logsqfeet (at least not by itself) because it makes the R^2 value smaller not larger
+
+rents$logsqfeet <- log(rents$sqfeet)
+
+  Model <- lm(formula = rent ~ logsqfeet + beds + baths + cats_allowed + dogs_allowed + electric_vehicle_charge +                  furnished + wd_in_unit + garage + in_seattle + in_bellevue + seattle_dist + King +                                   Snohomish + Kitsap + apartment, data = rents)
+
+  summary(Model)
+  
+#These both cause errors because some value becomes NaN type and it can't handle that
+#rents$logbeds <- log(rents$beds)
+
+#  Model <- lm(formula = rent ~ sqfeet + logbeds + baths + cats_allowed + dogs_allowed + electric_vehicle_charge +                  furnished + wd_in_unit + garage + in_seattle + in_bellevue + seattle_dist + King +                                   Snohomish + Kitsap + apartment, data = rents)
+
+  #summary(Model)
+
+#rents$logbaths <- log(rents$baths)
+
+#  Model <- lm(formula = rent ~ sqfeet + beds + logbaths + cats_allowed + dogs_allowed + electric_vehicle_charge +                  furnished + wd_in_unit + garage + in_seattle + in_bellevue + seattle_dist + King +                                   Snohomish + Kitsap + apartment, data = rents)
+
+#  summary(Model)
+
+# the logseattle_dist actually improves the model so we should try to use that.
+  
+rents$logseattle_dist <- log(rents$seattle_dist)
+
+  Model <- lm(formula = rent ~ sqfeet + beds + baths + cats_allowed + dogs_allowed + electric_vehicle_charge +                  furnished + wd_in_unit + garage + in_seattle + in_bellevue + logseattle_dist + King +                                Snohomish + Kitsap + apartment, data = rents)
+
+  summary(Model)
+
+#testing the model with both log variables. we also probably don't care about this model since it doesn't really change anything
+
+  Model <- lm(formula = rent ~ logsqfeet + beds + baths + cats_allowed + dogs_allowed + electric_vehicle_charge +                  furnished + wd_in_unit + garage + in_seattle + in_bellevue + logseattle_dist + King + 
+              Snohomish + Kitsap + apartment, data = rents)
+
+  summary(Model)
 ```
 
 ### Model 2
@@ -71,35 +135,88 @@ hist(resid(Model2), n = 60)
 
 summary(Model2)
 ```
-
+<<<<<<< HEAD
 ## Model 3
 
 ```{r}
 
-# Adding an interaction term between sqfeet and baths, as sqfeet is in correlation with the amount of baths the property has 
-Model3 <- lm(rent ~ sqfeet + baths + electric_vehicle_charge + 
-    furnished + wd_in_unit + in_seattle + in_bellevue + seattle_dist + Pierce + sqfeet:baths, data = rents)
+### Model 2 Transformations
 
-# And looking at the ANOVA table, we can see that Model 3 is a statistical improvement in the prediction of data
-anova(Model2,Model3)
+#  rent           (response)(quantitative) 
+#  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+#  sqfeet                   (quantitative) 
+#  baths                    (quantitative)
+#  electric_vehicle_charge  (binary)
+#  furnished                (binary)
+#  wd_in_unit               (binary)
+#  in_seattle               (binary)
+#  in_bellevue              (binary)
+#  seattle_dist             (quantitative)
+#  Pierce                   (binary)
 
-plot(Model3)
-hist(resid(Model3), n = 60)
+# doing transformations on quantitative predictor variables
+# sqfeet, and seattle_dist
+# we should probably exclude baths since it causes issues when transforming
 
-summary(Model3)
+Model2 <- lm(rent ~ logsqfeet + baths + electric_vehicle_charge + 
+    furnished + wd_in_unit + in_seattle + in_bellevue + seattle_dist + Pierce, data = rents)
+
+summary(Model2)
+
+Model2 <- lm(rent ~ sqfeet + baths + electric_vehicle_charge + 
+    furnished + wd_in_unit + in_seattle + in_bellevue + logseattle_dist + Pierce, data = rents)
+
+summary(Model2)
+
+Model2 <- lm(rent ~ logsqfeet + baths + electric_vehicle_charge + 
+    furnished + wd_in_unit + in_seattle + in_bellevue + logseattle_dist + Pierce, data = rents)
+
+summary(Model2)
+
+# same as before just stick with logseattle_dist
 ```
+<<<<<<< HEAD
 
-### Model 4
+## Model 4
 
 ```{r}
-# I tried doing a log transformation of the sqfeet of the house and the distance to Seattle. I think it improves the model, at  least based on the Adjusted R^2 value
-rents$logsqfeet <- log(rents$sqfeet)
-rents$logseattle_dist <- log(rents$seattle_dist)
+# Looking at the Summary output, we can see that the third model has the highest adjusted r-squared value, concluding that this is best model to use forward.(Though calling it Model 4 for conciseness moving forward)
 
-Model4 <- lm(rent ~ logsqfeet + baths + electric_vehicle_charge + 
-    furnished + wd_in_unit + in_seattle + in_bellevue + logseattle_dist + Pierce + sqfeet:baths, data = rents)
+Model4 <- lm(rent ~ sqfeet + baths + electric_vehicle_charge + 
+    furnished + wd_in_unit + in_seattle + in_bellevue + logseattle_dist + Pierce, data = rents)
 
 summary(Model4)
-plot(Model4)
-hist(resid(Model4), n = 60)
+
+# Adding an interaction term between variables like sqfeet and baths to try to help the accuracy of the model. I am doing this as sqfeet and baths seem to be correlated, more sqfeet means more rooms for ba
+
+Model5 <- lm(rent ~ sqfeet + baths + electric_vehicle_charge + furnished + wd_in_unit + in_seattle + in_bellevue + logseattle_dist + Pierce + sqfeet:baths, data = rents)
+
+summary(Model5)
+
+# We see an increase in the adjusted r-squared value when including the interaction term of sqfeet and baths 
+```
+
+## Predicting
+
+```{r}
+# This is just a prediction for the final model, we could defineitly change it with a better model
+
+new_apt <- data.frame(
+  sqfeet = 1125,
+  baths = 1,
+  electric_vehicle_charge = 0,
+  furnished = 0,
+  wd_in_unit = 0,
+  in_seattle = 0,
+  in_bellevue = 0,
+  logseattle_dist = log(13.4),  
+  Pierce = 0                   
+)
+
+# 2. Get the predicted rent and 95% Confidence Interval (mean rent)
+predict(Model5, newdata = new_apt, interval = "confidence", level = 0.95)
+
+# 3. Get the predicted rent and 95% Prediction Interval (this specific property)
+predict(Model5, newdata = new_apt, interval = "prediction", level = 0.95)
+
 ```
