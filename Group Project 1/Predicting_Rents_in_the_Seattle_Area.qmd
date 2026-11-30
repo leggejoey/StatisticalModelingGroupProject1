@@ -135,13 +135,12 @@ hist(resid(Model2), n = 60)
 
 summary(Model2)
 ```
-<<<<<<< HEAD
-## Model 3
 
-```{r}
 
 ### Model 2 Transformations
 
+
+```{r}
 #  rent           (response)(quantitative) 
 #  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 #  sqfeet                   (quantitative) 
@@ -175,23 +174,22 @@ summary(Model2)
 
 # same as before just stick with logseattle_dist
 ```
-<<<<<<< HEAD
 
-## Model 4
+## Model 3
 
 ```{r}
-# Looking at the Summary output, we can see that the third model has the highest adjusted r-squared value, concluding that this is best model to use forward.(Though calling it Model 4 for conciseness moving forward)
+# Looking at the Summary output, we can see that the third model has the highest adjusted r-squared value, concluding that this is best model to use forward.(Though calling it Model 3 for conciseness moving forward)
 
-Model4 <- lm(rent ~ sqfeet + baths + electric_vehicle_charge + 
+Model3 <- lm(rent ~ sqfeet + baths + electric_vehicle_charge + 
     furnished + wd_in_unit + in_seattle + in_bellevue + logseattle_dist + Pierce, data = rents)
 
-summary(Model4)
+summary(Model3)
 
 # Adding an interaction term between variables like sqfeet and baths to try to help the accuracy of the model. I am doing this as sqfeet and baths seem to be correlated, more sqfeet means more rooms for ba
 
-Model5 <- lm(rent ~ sqfeet + baths + electric_vehicle_charge + furnished + wd_in_unit + in_seattle + in_bellevue + logseattle_dist + Pierce + sqfeet:baths, data = rents)
+Model4 <- lm(rent ~ sqfeet + baths + electric_vehicle_charge + furnished + wd_in_unit + in_seattle + in_bellevue + logseattle_dist + Pierce + sqfeet:baths, data = rents)
 
-summary(Model5)
+summary(Model4)
 
 # We see an increase in the adjusted r-squared value when including the interaction term of sqfeet and baths 
 ```
@@ -214,9 +212,10 @@ new_apt <- data.frame(
 )
 
 # 2. Get the predicted rent and 95% Confidence Interval (mean rent)
-predict(Model5, newdata = new_apt, interval = "confidence", level = 0.95)
+predict(Model4, newdata = new_apt, interval = "confidence", level = 0.95)
 
 # 3. Get the predicted rent and 95% Prediction Interval (this specific property)
-predict(Model5, newdata = new_apt, interval = "prediction", level = 0.95)
+predict(Model4, newdata = new_apt, interval = "prediction", level = 0.95)
 
 ```
+
