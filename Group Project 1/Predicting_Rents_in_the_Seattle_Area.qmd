@@ -188,10 +188,9 @@ Model2 <- lm(rent ~ logsqfeet + baths + electric_vehicle_charge +
 summary(Model2)
 
 plot(Model2)
-<<<<<<< HEAD
+
 hist(resid(Model2), n = 60)
-=======
->>>>>>> 39bc82a96a6125d00edeff32efe7adb9f0887883
+
 
 # same as before just stick with logseattle_dist
 ```
@@ -199,7 +198,7 @@ hist(resid(Model2), n = 60)
 ## Model 3
 
 ```{r}
-# Looking at the Summary output, we can see that the third model has the highest adjusted r-squared value, concluding that this is best model to use forward.(Though calling it Model 3 for conciseness moving forward)
+
 
 rents$logrent <- log(rents$rent)
 
@@ -224,12 +223,29 @@ summary(Model4)
 plot(Model4)
 
 hist(resid(Model4), n =60)
+
+# This model is significantly better than the other models that we have tried. 
+```
+
+## Model 5
+
+```{r}
+Model5 <- lm(jrent ~ logsqfeet + baths + electric_vehicle_charge + 
+    furnished + wd_in_unit + in_seattle + in_bellevue + logseattle_dist + Pierce + logsqfeet:baths + logseattle_dist:in_bellevue + logseattle_dist:electric_vehicle_charge, data = rents)
+
+summary(Model5)
+
+plot(Model5)
+
+hist(resid(Model5), n =60)
+
+# This model is significantly better than the other models that we have tried. 
 ```
 
 ## Predicting
 
 ```{r}
-# This is just a prediction for the final model, we could defineitly change it with a better model
+# This is just a prediction for the final model, we could definitely change it with a better model
 
 new_apt <- data.frame(
   sqfeet = 1125,
