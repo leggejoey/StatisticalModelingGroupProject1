@@ -1,6 +1,6 @@
 ---
 title: "Predicting Rents in the Seattle Area"
-author: "Joey Legge, Ethan Kho, Issiah Long, Kushal KC"
+author: "Joey Legge, Ethan Kho, Isaiah Long, Kushal KC"
 date: today
 embed-resources: true
 editor: source
@@ -72,7 +72,34 @@ hist(resid(Model2), n = 60)
 summary(Model2)
 ```
 
+## Model 3
 
+```{r}
 
+# Adding an interaction term between sqfeet and baths, as sqfeet is in correlation with the amount of baths the property has 
+Model3 <- lm(rent ~ sqfeet + baths + electric_vehicle_charge + 
+    furnished + wd_in_unit + in_seattle + in_bellevue + seattle_dist + Pierce + sqfeet:baths, data = rents)
 
+# And looking at the ANOVA table, we can see that Model 3 is a statistical improvement in the prediction of data
+anova(Model2,Model3)
 
+plot(Model3)
+hist(resid(Model3), n = 60)
+
+summary(Model3)
+```
+
+### Model 4
+
+```{r}
+# I tried doing a log transformation of the sqfeet of the house and the distance to Seattle. I think it improves the model, at  least based on the Adjusted R^2 value
+rents$logsqfeet <- log(rents$sqfeet)
+rents$logseattle_dist <- log(rents$seattle_dist)
+
+Model4 <- lm(rent ~ logsqfeet + baths + electric_vehicle_charge + 
+    furnished + wd_in_unit + in_seattle + in_bellevue + logseattle_dist + Pierce + sqfeet:baths, data = rents)
+
+summary(Model4)
+plot(Model4)
+hist(resid(Model4), n = 60)
+```
