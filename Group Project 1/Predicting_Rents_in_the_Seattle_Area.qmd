@@ -90,6 +90,9 @@ rents$logsqfeet <- log(rents$sqfeet)
 
   summary(Model)
   
+  plot(Model)
+  hist(resid(Model), n = 60)
+  
 #These both cause errors because some value becomes NaN type and it can't handle that
 #rents$logbeds <- log(rents$beds)
 
@@ -110,6 +113,9 @@ rents$logseattle_dist <- log(rents$seattle_dist)
   Model <- lm(formula = rent ~ sqfeet + beds + baths + cats_allowed + dogs_allowed + electric_vehicle_charge +                  furnished + wd_in_unit + garage + in_seattle + in_bellevue + logseattle_dist + King +                                Snohomish + Kitsap + apartment, data = rents)
 
   summary(Model)
+  
+  plot(Model)
+  hist(resid(Model), n = 60)
 
 #testing the model with both log variables. we also probably don't care about this model since it doesn't really change anything
 
@@ -117,6 +123,9 @@ rents$logseattle_dist <- log(rents$seattle_dist)
               Snohomish + Kitsap + apartment, data = rents)
 
   summary(Model)
+  
+  plot(Model)
+  hist(resid(Model), n = 60)
 ```
 
 ### Model 2
@@ -162,15 +171,24 @@ Model2 <- lm(rent ~ logsqfeet + baths + electric_vehicle_charge +
 
 summary(Model2)
 
+plot(Model2)
+hist(resid(Model2), n = 60)
+
 Model2 <- lm(rent ~ sqfeet + baths + electric_vehicle_charge + 
     furnished + wd_in_unit + in_seattle + in_bellevue + logseattle_dist + Pierce, data = rents)
 
 summary(Model2)
 
+plot(Model2)
+hist(resid(Model2), n = 60)
+
 Model2 <- lm(rent ~ logsqfeet + baths + electric_vehicle_charge + 
     furnished + wd_in_unit + in_seattle + in_bellevue + logseattle_dist + Pierce, data = rents)
 
 summary(Model2)
+
+plot(Model2)
+hist(resid(Model2), n = 60)
 
 # same as before just stick with logseattle_dist
 ```
