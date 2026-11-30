@@ -242,6 +242,22 @@ hist(resid(Model5), n =60)
 # This model is significantly better than the other models that we have tried. 
 ```
 
+## Model 6
+
+```{r}
+# Removing variable 822 as we believe it is a clerical error. 
+rents1 <- rents[-821, ]
+
+Model6 <- lm(jrent ~ logsqfeet + baths + electric_vehicle_charge + 
+    furnished + wd_in_unit + in_seattle + in_bellevue + logseattle_dist + Pierce + logsqfeet:baths + logseattle_dist:in_bellevue + logseattle_dist:electric_vehicle_charge, data = rents1)
+
+summary(Model6)
+
+plot(Model6)
+
+hist(resid(Model6), n =60)
+```
+
 ## Predicting
 
 ```{r}
