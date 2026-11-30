@@ -172,6 +172,8 @@ Model2 <- lm(rent ~ logsqfeet + baths + electric_vehicle_charge +
 
 summary(Model2)
 
+plot(Model2)
+
 # same as before just stick with logseattle_dist
 ```
 
@@ -180,18 +182,29 @@ summary(Model2)
 ```{r}
 # Looking at the Summary output, we can see that the third model has the highest adjusted r-squared value, concluding that this is best model to use forward.(Though calling it Model 3 for conciseness moving forward)
 
-Model3 <- lm(rent ~ sqfeet + baths + electric_vehicle_charge + 
+rents$logrent <- log(rents$rent)
+
+Model3 <- lm(logrent ~ logsqfeet + baths + electric_vehicle_charge + 
     furnished + wd_in_unit + in_seattle + in_bellevue + logseattle_dist + Pierce, data = rents)
 
 summary(Model3)
 
-# Adding an interaction term between variables like sqfeet and baths to try to help the accuracy of the model. I am doing this as sqfeet and baths seem to be correlated, more sqfeet means more rooms for ba
+plot(Model3)
+```
 
-Model4 <- lm(rent ~ sqfeet + baths + electric_vehicle_charge + furnished + wd_in_unit + in_seattle + in_bellevue + logseattle_dist + Pierce + sqfeet:baths, data = rents)
+## Model 4
+
+```{r}
+rents$jrent <- (1/rents$rent)
+
+Model4 <- lm(jrent ~ logsqfeet + baths + electric_vehicle_charge + 
+    furnished + wd_in_unit + in_seattle + in_bellevue + logseattle_dist + Pierce, data = rents)
 
 summary(Model4)
 
-# We see an increase in the adjusted r-squared value when including the interaction term of sqfeet and baths 
+plot(Model4)
+
+hist(resid(Model4), n =60)
 ```
 
 ## Predicting
