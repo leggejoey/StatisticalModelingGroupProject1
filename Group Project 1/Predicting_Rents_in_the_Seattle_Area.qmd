@@ -256,6 +256,8 @@ summary(Model6)
 plot(Model6)
 
 hist(resid(Model6), n =60)
+
+# Some of the signs of the coefficients do not make a whole lot of sense a majority of the signs in the coefficients are negative. This is especially peculiar when we have a negative sign in front of something we would assume would contribute to the rent of a house, like the logsqfeet or the amount of baths. The ones that have positive signs in front of them are those that would seem to have less of an impact, like logseattle_dist or the interaction term between logsqfeet and baths. Maybe the negative signs are there to help correct some errors in the data. Because they have such a big impact, it could help correct some of those errors that naturally come along when producing a model. Having the less important data like whether it is in Pierce County being a positive influence on the graph lets us not over predict or under predict and centers us right in the middle. 
 ```
 
 ## Predicting
@@ -264,22 +266,34 @@ hist(resid(Model6), n =60)
 # This is just a prediction for the final model, we could definitely change it with a better model
 
 new_apt <- data.frame(
-  sqfeet = 1125,
+  logsqfeet = log(1125),
   baths = 1,
   electric_vehicle_charge = 0,
   furnished = 0,
   wd_in_unit = 0,
   in_seattle = 0,
   in_bellevue = 0,
-  logseattle_dist = log(13.4),  
+  logseattle_dist = log(13.4),
   Pierce = 0                   
 )
 
-# 2. Get the predicted rent and 95% Confidence Interval (mean rent)
-predict(Model4, newdata = new_apt, interval = "confidence", level = 0.95)
+# Get the predicted rent and 95% Confidence Interval (mean rent)
+predict(Model6, newdata = new_apt, interval = "confidence", level = 0.95)
 
-# 3. Get the predicted rent and 95% Prediction Interval (this specific property)
-predict(Model4, newdata = new_apt, interval = "prediction", level = 0.95)
+# Get the predicted rent and 95% Prediction Interval (this specific property)
+predict(Model6, newdata = new_apt, interval = "prediction", level = 0.95)
 
+
+# Get the actual rent, accounting for our transformation of the rent
+
+1/0.0006270443
+1/0.0006117334
+1/0.0006423552
+1/0.0006270443 
+1/0.0004460601
+1/0.0008080285
+
+# We are 95% confident that the average (mean) monthly rent for properties with these exact characteristics is between $1,556.77 and $1,634.70 (with a point estimate of $1,594.78).
+
+# We are 95% confident that the actual monthly rent for a single, individual property with these characteristics will fall between $1,237.58 and $2,241.85 (with a point estimate of $1,594.78).
 ```
-
