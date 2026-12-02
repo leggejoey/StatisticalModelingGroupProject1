@@ -242,9 +242,22 @@ hist(resid(Model5), n =60)
 # This model is significantly better than the other models that we have tried. 
 ```
 
-## Model 6
+## The Final Model
 
 ```{r}
+# Code we ran from the previous models to make the final model run
+rents$King <- as.numeric(rents$county == "King")
+rents$Snohomish <- as.numeric(rents$county == "Snohomish")
+rents$Kitsap <- as.numeric(rents$county == "Kitsap")
+rents$Pierce <- as.numeric(rents$county == "Pierce")
+
+rents$house <- as.numeric(rents$type == "house")
+rents$apartment <- as.numeric(rents$type == "apartment")
+rents$townhome <- as.numeric(rents$type == "townhome")
+rents$logsqfeet <- log(rents$sqfeet)
+rents$logseattle_dist <- log(rents$seattle_dist)
+rents$jrent <- (1/rents$rent)
+
 # Removing variable 822 as we believe it is a clerical error. 
 rents1 <- rents[-821, ]
 
@@ -260,10 +273,13 @@ hist(resid(Model6), n =60)
 # Some of the signs of the coefficients do not make a whole lot of sense a majority of the signs in the coefficients are negative. This is especially peculiar when we have a negative sign in front of something we would assume would contribute to the rent of a house, like the logsqfeet or the amount of baths. The ones that have positive signs in front of them are those that would seem to have less of an impact, like logseattle_dist or the interaction term between logsqfeet and baths. Maybe the negative signs are there to help correct some errors in the data. Because they have such a big impact, it could help correct some of those errors that naturally come along when producing a model. Having the less important data like whether it is in Pierce County being a positive influence on the graph lets us not over predict or under predict and centers us right in the middle. 
 ```
 
+## Explanations
 
-## Conclusion for model selection
-
-Model6 was selected as the final model because it provided the best overall fit while satisfying the regression assumptions more effectively than the previous models. Few transformations were explored throughout the modeling process like log transformations of predictor variables and transformations of the response variable. We also use the reciprocal transformation of rent (1/rent) that produced noticeable improvements in the plots.Interaction terms were then added to see relationships between important predictors that might left. These interaction terms further improved model performance .In addition, one highly influential observation was identified through diagnosis(821) which was removed because it appeared to be an outlier and had a substantial impact on the fitted model. After removing this observation, the residual plots showed improved behavior.Because among all models we tried Model6 demonstrated the strongest overall predictive capability, it was selected as the final model for rent prediction later.
+```{r}
+# To get the variables in our final model, we did a stepwise regression to find the optimal model based on the one with the lowest AIC value. When we reached that model, we ended up with a model that had a adjusted R2 value of 0.5875. 
+# Our next step was to try transformations of different variables and see if they improve the model at all. We decided on transforming rent, sqfeet, and seattle_dist. When deciding whether to transform a variable, we choose quantitative predictor variables, which left us with sqfeet, seattle_dist, beds, and baths. Beds and baths caused issues when transforming them, so we were left with sqfeet and seattle_dist along with the response variable, the rent. For rent, doing the natural log was too strong, so instead we took the multiplicative inverse of rent, leaving us with the transformation 1/rent. For sqfeet and seattle_dist, we just took the natural logs of each. 
+# with our final model, we do have some issues with linearity. 
+```
 
 ## Predicting
 
