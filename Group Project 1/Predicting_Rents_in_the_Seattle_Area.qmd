@@ -270,15 +270,17 @@ plot(Model6)
 
 hist(resid(Model6), n =60)
 
-# Some of the signs of the coefficients do not make a whole lot of sense a majority of the signs in the coefficients are negative. This is especially peculiar when we have a negative sign in front of something we would assume would contribute to the rent of a house, like the logsqfeet or the amount of baths. The ones that have positive signs in front of them are those that would seem to have less of an impact, like logseattle_dist or the interaction term between logsqfeet and baths. Maybe the negative signs are there to help correct some errors in the data. Because they have such a big impact, it could help correct some of those errors that naturally come along when producing a model. Having the less important data like whether it is in Pierce County being a positive influence on the graph lets us not over predict or under predict and centers us right in the middle. 
 ```
 
 ## Explanations
 
 ```{r}
 # To get the variables in our final model, we did a stepwise regression to find the optimal model based on the one with the lowest AIC value. When we reached that model, we ended up with a model that had a adjusted R2 value of 0.5875. 
-# Our next step was to try transformations of different variables and see if they improve the model at all. We decided on transforming rent, sqfeet, and seattle_dist. When deciding whether to transform a variable, we choose quantitative predictor variables, which left us with sqfeet, seattle_dist, beds, and baths. Beds and baths caused issues when transforming them, so we were left with sqfeet and seattle_dist along with the response variable, the rent. For rent, doing the natural log was too strong, so instead we took the multiplicative inverse of rent, leaving us with the transformation 1/rent. For sqfeet and seattle_dist, we just took the natural logs of each. 
-# with our final model, we do have some issues with linearity. 
+# Our next step was to try transformations of different variables and see if they improve the model at all. We decided on transforming rent, sqfeet, and seattle_dist. When deciding whether to transform a variable, we choose quantitative predictor variables, which left us with sqfeet, seattle_dist, beds, and baths. Beds and baths caused issues when transforming them, so we were left with sqfeet and seattle_dist along with the response variable, the rent. For rent, doing the natural log was not strong enough, so instead we took the multiplicative inverse of rent, leaving us with the transformation 1/rent. For sqfeet and seattle_dist, we just took the natural logs of each. 
+# With our final model, we do have some issues with linearity.  
+# Removing variable 822 as we believe it is a clerical error because it was a house that had $800 rent with 2600 square footage and furnished; there was a lot that felt off.
+# 66.86% of the variation is accounted for by the model. 
+# Some of the signs of the coefficients do not make a whole lot of sense a majority of the signs in the coefficients are negative. This is especially peculiar when we have a negative sign in front of something we would assume would contribute to the rent of a house, like the logsqfeet or the amount of baths. The ones that have positive signs in front of them are those that would seem to have less of an impact, like logseattle_dist or the interaction term between logsqfeet and baths. Maybe the negative signs are there to help correct some errors in the data. Because they have such a big impact, it could help correct some of those errors that naturally come along when producing a model. Having the less important data like whether it is in Pierce County being a positive influence on the graph lets us not over predict or under predict and centers us right in the middle. 
 ```
 
 ## Predicting
